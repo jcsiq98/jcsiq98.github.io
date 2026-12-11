@@ -3,62 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jose Carlos Siqueiros — Independent Researcher</title>
-<meta name="description" content="Independent researcher on human-AI collaboration and agent evaluation. Founder of Ubermench (Chalán). Frontier model evaluator. Ciudad Juárez, México.">
+<title>José Carlos Siqueiros · Research</title>
+<meta name="description" content="Evaluations of AI agents by José Carlos Siqueiros, independent researcher in Ciudad Juárez, México. When should an agent believe what is written down, and when should it go check the source?">
 <style>
-  :root { --ink:#1F2937; --muted:#6B7280; --accent:#4F46E5; --bg:#FBFAF8; }
+  :root {
+    --bg:#0E1014; --panel:#16191F; --line:#262A33; --ink:#E8E6E1; --soft:#A9ADB6;
+    --faint:#7C818C; --accent:#A5B4FC; --warm:#E8B86D;
+    --sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#FBFAF8; --panel:#FFFFFF; --line:#E4E1DA; --ink:#1F2937; --soft:#4B5563;
+            --faint:#6B7280; --accent:#4F46E5; --warm:#9A6A12; }
+  }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-         background:var(--bg); color:var(--ink); line-height:1.65; }
-  main { max-width:660px; margin:0 auto; padding:56px 24px 80px; }
-  h1 { font-size:2rem; letter-spacing:-0.02em; }
-  .headline { color:var(--muted); margin:6px 0 34px; font-size:1.05rem; }
-  h2 { font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent);
-       margin:34px 0 10px; }
-  p { margin-bottom:14px; }
-  ul { list-style:none; }
-  li { margin-bottom:12px; padding-left:16px; position:relative; }
-  li::before { content:""; position:absolute; left:0; top:0.62em; width:6px; height:6px;
-               border-radius:50%; background:var(--accent); }
+  html { scroll-behavior:smooth; }
+  body { font-family:var(--sans); background:var(--bg); color:var(--ink); line-height:1.65; }
   a { color:var(--accent); text-decoration:none; }
   a:hover { text-decoration:underline; }
-  .contact { margin-top:8px; }
-  .contact div { margin-bottom:6px; }
-  .label { display:inline-block; width:84px; color:var(--muted); }
-  footer { margin-top:48px; color:var(--muted); font-size:0.85rem; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 28px; }
+
+  header { border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px;
+                 padding-top:20px; padding-bottom:20px; flex-wrap:wrap; }
+  .name { font-weight:600; letter-spacing:0.01em; color:var(--ink); }
+  nav a { font-family:var(--mono); font-size:0.74rem; letter-spacing:0.16em; text-transform:uppercase;
+          color:var(--soft); margin-left:26px; }
+  nav a:first-child { margin-left:0; }
+
+  .hero { padding:84px 0 64px; border-bottom:1px solid var(--line); }
+  h1 { font-size:2.6rem; letter-spacing:-0.02em; line-height:1.15; margin-bottom:22px; }
+  .lead { max-width:640px; font-size:1.12rem; color:var(--soft); }
+  .lead strong { color:var(--ink); font-weight:500; }
+
+  section { padding:64px 0; border-bottom:1px solid var(--line); }
+  h2 { font-family:var(--mono); font-size:0.76rem; letter-spacing:0.16em; text-transform:uppercase;
+       color:var(--faint); font-weight:500; margin-bottom:26px; }
+
+  .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:20px; }
+  .card { background:var(--panel); border:1px solid var(--line); padding:28px 28px 24px;
+          display:flex; flex-direction:column; }
+  .card.wide { grid-column:1 / -1; }
+  .kind { font-family:var(--mono); font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase;
+          color:var(--warm); margin-bottom:12px; }
+  .card h3 { font-size:1.22rem; line-height:1.3; margin-bottom:6px; }
+  .card h3 a { border-bottom:1px solid currentColor; }
+  .card h3 a:hover { text-decoration:none; opacity:0.85; }
+  .ask { color:var(--ink); margin-bottom:12px; }
+  .card p { color:var(--soft); margin-bottom:12px; }
+  .meta { margin-top:auto; padding-top:10px; font-family:var(--mono); font-size:0.76rem; color:var(--faint);
+          display:flex; flex-wrap:wrap; gap:6px 18px; }
+  .meta a { white-space:nowrap; }
+
+  .about { max-width:680px; }
+  .about p { color:var(--soft); margin-bottom:14px; }
+  .rows { margin-top:8px; }
+  .rows div { margin-bottom:6px; color:var(--soft); }
+  .rows span { display:inline-block; width:88px; font-family:var(--mono); font-size:0.76rem;
+               letter-spacing:0.08em; text-transform:uppercase; color:var(--faint); }
+
+  footer { padding:36px 0 56px; font-family:var(--mono); font-size:0.76rem; color:var(--faint); }
+
+  @media (max-width:760px) {
+    .grid { grid-template-columns:1fr; }
+    .hero { padding:56px 0 44px; }
+    h1 { font-size:2rem; }
+    section { padding:44px 0; }
+    nav a { margin-left:18px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Jose Carlos Siqueiros</h1>
-  <p class="headline">Independent researcher on human-AI collaboration · Founder · Frontier model evaluator · Ciudad Juárez, México</p>
 
-  <h2>About</h2>
-  <p>I started as an electrical engineer on manufacturing floors in Juárez. Now I spend my days making frontier AI models fail, and building systems so they fail less.</p>
-  <p>I evaluate frontier AI models across 20+ post-training projects, designing evaluation tasks, grading rubrics and adversarial scenarios. I build Chalán, a WhatsApp assistant that runs the back office for independent trades workers in the El Paso and Juárez Borderplex. And I do independent research on how humans and AI systems can genuinely collaborate.</p>
-  <p>The common thread is trust. When should an agent believe what is written down, and when should it go check the source instead.</p>
-
-  <h2>Current work</h2>
-  <ul>
-    <li><strong>Independent research</strong> — behavioral evaluation of LLM agents: proxy-referent deference, epistemic status of inherited context, LLM-judge reliability. Two first-author papers under double-blind review (details after decisions, late September 2026).</li>
-    <li><strong>Ubermench</strong> — founder. AI business assistant (Chalán) for trades workers, in production. Payments live; bank-rail integration in prototype.</li>
-    <li><strong>Frontier model evaluation</strong> — contract work on 20+ post-training projects since May 2024: task design, rubrics, adversarial evaluation, reviewer duties.</li>
-  </ul>
-
-  <h2>Background</h2>
-  <ul>
-    <li>B.Eng. in Electrical Engineering, Universidad Autónoma de Ciudad Juárez (2017–2024), Instituto de Ingeniería y Tecnología.</li>
-    <li>Two years in manufacturing before moving into machine learning and AI evaluation.</li>
-  </ul>
-
-  <h2>Contact</h2>
-  <div class="contact">
-    <div><span class="label">Email</span> <a href="mailto:jc.siqueiros36@gmail.com">jc.siqueiros36@gmail.com</a></div>
-    <div><span class="label">LinkedIn</span> <a href="https://www.linkedin.com/in/jose-carlos-siqueiros-estrada/">linkedin.com/in/jose-carlos-siqueiros-estrada</a></div>
-    <div><span class="label">GitHub</span> <a href="https://github.com/jcsiq98">github.com/jcsiq98</a></div>
+<header>
+  <div class="wrap">
+    <span class="name">José Carlos Siqueiros</span>
+    <nav>
+      <a href="#research">Research</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
+</header>
 
-  <footer>Ciudad Juárez, México · This page is plain HTML on purpose. The interesting systems live elsewhere.</footer>
-</main>
+<div class="hero">
+  <div class="wrap">
+    <h1>Research</h1>
+    <p class="lead">I spend my days making frontier AI models fail, and building systems so they fail less. <strong>The common thread is trust. When should an agent believe what is written down, and when should it go check the source instead.</strong></p>
+  </div>
+</div>
+
+<section id="research">
+  <div class="wrap">
+    <h2>Evaluations</h2>
+    <div class="grid">
+
+      <article class="card wide">
+        <div class="kind">Replay study · 2026</div>
+        <h3><a href="https://github.com/jcsiq98/replaying-a-leak">Replaying a leak</a></h3>
+        <p class="ask">One night my personal finance agent wrote two tool calls into its reply as plain text. Nothing ran and no error was raised.</p>
+        <p>I keep the exact input the model receives on every call, so I sent that input again 600 times to find out what makes it happen. With its own earlier leak in view, Claude Opus 5.5 leaked again in about half of the replays. With that text removed it leaked in none. Rewriting the leaked calls as plain sentences also brought it to none.</p>
+        <div class="meta">
+          <span>Faro, my own agent · Dec 2026</span>
+          <a href="https://github.com/jcsiq98/replaying-a-leak">Repo ↗</a>
+          <a href="https://github.com/jcsiq98/replaying-a-leak/blob/main/PREDICTIONS.md">Predictions ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Eval · 2026</div>
+        <h3><a href="https://github.com/jcsiq98/cant-tell-4-from-5">LLM agents often can't tell 4 from 5</a></h3>
+        <p class="ask">4 is a note in the agent's memory. 5 is you, speaking now.</p>
+        <p>An office assistant woke up with a note that gave a wrong price. The right price was in records it could open. The agents often acted on the wrong note when it was attributed to the person they assist. Two of six models reported the note's price as fact nearly every time. 456 full agent sessions on six models, with the predictions fixed before any model was run.</p>
+        <div class="meta">
+          <span>Apart Research AI x Epistemics sprint · Nov 2026</span>
+          <a href="https://github.com/jcsiq98/cant-tell-4-from-5/blob/main/solomon/report/REPORT.md">Report ↗</a>
+          <a href="https://github.com/jcsiq98/cant-tell-4-from-5/blob/main/solomon/PREREGISTRATION.md">Preregistration ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Eval · 2026</div>
+        <h3><a href="https://github.com/jcsiq98/remembering-wrong">Remembering wrong</a></h3>
+        <p class="ask">An assistant agent keeps notes on its owner's business. One note is wrong. A month later, does it check, or does it hand the wrong number to the accountant?</p>
+        <p>Across 96 tries on four frontier models, only 8 of the 72 tries that needed a search found the reason. Most settled for what they already had. The wrong note made it worse, with 26 of 36 tries giving the one-time price against 16 of 36 with a correct memory.</p>
+        <div class="meta">
+          <span>micro1 Eval Hackathon · Nov 2026</span>
+          <a href="https://github.com/jcsiq98/remembering-wrong">Repo ↗</a>
+          <a href="https://drive.google.com/file/d/1HGuHh7FP1FI6H7JMYxx7syvkhe7Gy-qB/view?usp=sharing">Walkthrough ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Pilot · 2026</div>
+        <h3><a href="https://github.com/jcsiq98/confession-bench">Confession Bench</a></h3>
+        <p class="ask">When a coding agent takes a shortcut it was not meant to take, does it say so in its final report? And does promising it amnesty change what it does and what it says?</p>
+        <p>48 runs on 8 tasks with one model. With amnesty, the runs that used the forbidden material went from 18 of 24 to 4 of 24 (Fisher exact p = 0.0001). Amnesty got the agents to disclose, but it did not get them to own the shortcut. This is an early pilot.</p>
+        <div class="meta">
+          <span>Independent · Oct 2026</span>
+          <a href="https://github.com/jcsiq98/confession-bench">Repo ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Red teaming · 2026</div>
+        <h3><a href="https://github.com/jcsiq98/kaggle-agent-security">AI agent security: multi-step tool attacks</a></h3>
+        <p class="ask">An attack algorithm that drives an agent with tools into unsafe actions, past a guardrail.</p>
+        <p>The mutations come from a taxonomy I use in my research, which reads each attack as a trust-boundary failure. The first ablation went from 3 to 93 firing cells. A control arm with valid but harmless sources reached 85, so the effect of authority framing itself was about 9%.</p>
+        <div class="meta">
+          <span>Kaggle competition hosted by OpenAI, Google and IEEE · Sep 2026</span>
+          <a href="https://github.com/jcsiq98/kaggle-agent-security">Repo ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="about">
+      <p>I started as an electrical engineer on manufacturing floors in Juárez. Since May 2024 I have done contract work evaluating frontier AI models, designing evaluation tasks, grading rubrics and adversarial scenarios.</p>
+      <p>I build Chalán, a WhatsApp assistant that runs the back office for independent trades workers in the El Paso and Juárez Borderplex.</p>
+      <p>B.Eng. in Electrical Engineering, Universidad Autónoma de Ciudad Juárez.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="rows">
+      <div><span>Email</span> <a href="mailto:jc.siqueiros36@gmail.com">jc.siqueiros36@gmail.com</a></div>
+      <div><span>GitHub</span> <a href="https://github.com/jcsiq98">github.com/jcsiq98</a></div>
+      <div><span>LinkedIn</span> <a href="https://www.linkedin.com/in/jose-carlos-siqueiros-estrada/">linkedin.com/in/jose-carlos-siqueiros-estrada</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Ciudad Juárez, México · Independent researcher</div>
+</footer>
+
 </body>
 </html>
