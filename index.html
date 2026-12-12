@@ -1,190 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>José Carlos Siqueiros · Research</title>
-<meta name="description" content="Evaluations of AI agents by José Carlos Siqueiros, independent researcher in Ciudad Juárez, México. When should an agent believe what is written down, and when should it go check the source?">
-<style>
-  :root {
-    --bg:#0E1014; --panel:#16191F; --line:#262A33; --ink:#E8E6E1; --soft:#A9ADB6;
-    --faint:#7C818C; --accent:#A5B4FC; --warm:#E8B86D;
-    --sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  }
-  @media (prefers-color-scheme: light) {
-    :root { --bg:#FBFAF8; --panel:#FFFFFF; --line:#E4E1DA; --ink:#1F2937; --soft:#4B5563;
-            --faint:#6B7280; --accent:#4F46E5; --warm:#9A6A12; }
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { font-family:var(--sans); background:var(--bg); color:var(--ink); line-height:1.65; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  .wrap { max-width:1080px; margin:0 auto; padding:0 28px; }
-
-  header { border-bottom:1px solid var(--line); }
-  header .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px;
-                 padding-top:20px; padding-bottom:20px; flex-wrap:wrap; }
-  .name { font-weight:600; letter-spacing:0.01em; color:var(--ink); }
-  nav a { font-family:var(--mono); font-size:0.74rem; letter-spacing:0.16em; text-transform:uppercase;
-          color:var(--soft); margin-left:26px; }
-  nav a:first-child { margin-left:0; }
-
-  .hero { padding:84px 0 64px; border-bottom:1px solid var(--line); }
-  h1 { font-size:2.6rem; letter-spacing:-0.02em; line-height:1.15; margin-bottom:22px; }
-  .lead { max-width:640px; font-size:1.12rem; color:var(--soft); }
-  .lead strong { color:var(--ink); font-weight:500; }
-
-  section { padding:64px 0; border-bottom:1px solid var(--line); }
-  h2 { font-family:var(--mono); font-size:0.76rem; letter-spacing:0.16em; text-transform:uppercase;
-       color:var(--faint); font-weight:500; margin-bottom:26px; }
-
-  .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:20px; }
-  .card { background:var(--panel); border:1px solid var(--line); padding:28px 28px 24px;
-          display:flex; flex-direction:column; }
-  .card.wide { grid-column:1 / -1; }
-  .kind { font-family:var(--mono); font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase;
-          color:var(--warm); margin-bottom:12px; }
-  .card h3 { font-size:1.22rem; line-height:1.3; margin-bottom:6px; }
-  .card h3 a { border-bottom:1px solid currentColor; }
-  .card h3 a:hover { text-decoration:none; opacity:0.85; }
-  .ask { color:var(--ink); margin-bottom:12px; }
-  .card p { color:var(--soft); margin-bottom:12px; }
-  .meta { margin-top:auto; padding-top:10px; font-family:var(--mono); font-size:0.76rem; color:var(--faint);
-          display:flex; flex-wrap:wrap; gap:6px 18px; }
-  .meta a { white-space:nowrap; }
-
-  .about { max-width:680px; }
-  .about p { color:var(--soft); margin-bottom:14px; }
-  .rows { margin-top:8px; }
-  .rows div { margin-bottom:6px; color:var(--soft); }
-  .rows span { display:inline-block; width:88px; font-family:var(--mono); font-size:0.76rem;
-               letter-spacing:0.08em; text-transform:uppercase; color:var(--faint); }
-
-  footer { padding:36px 0 56px; font-family:var(--mono); font-size:0.76rem; color:var(--faint); }
-
-  @media (max-width:760px) {
-    .grid { grid-template-columns:1fr; }
-    .hero { padding:56px 0 44px; }
-    h1 { font-size:2rem; }
-    section { padding:44px 0; }
-    nav a { margin-left:18px; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>José Carlos Siqueiros · Research</title>
+  <meta name="description" content="Faro practical wisdom benchmark and empirical evaluations of AI agents by José Carlos Siqueiros, independent researcher in Ciudad Juárez, México.">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/site.css">
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <span class="name">José Carlos Siqueiros</span>
-    <nav>
-      <a href="#research">Research</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 6L22 3V9L12 6Z" fill="#e0a458" fill-opacity="0.38"/>
+        <rect x="11" y="5" width="2" height="2" fill="#f0be78"/>
+        <rect x="10.5" y="8" width="3" height="10" fill="#eceae4"/>
+        <path d="M3 19L8.5 14.5L12 17L16 14L21 19H3Z" fill="#363a43"/>
+      </svg>
+      <span>José Carlos Siqueiros</span>
+    </a>
+
+    <div class="header-right">
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./" aria-current="page">Research</a>
+        <a href="./projects/">Projects</a>
+        <a href="./progress/">Progress</a>
+        <a href="./about/">About</a>
+      </nav>
+      <button type="button" class="power-toggle" data-power-toggle aria-pressed="false" title="Pause hero motion and grain">
+        <span class="power-dot" aria-hidden="true"></span>
+        <span>Save power</span>
+      </button>
+    </div>
   </div>
 </header>
 
-<div class="hero">
-  <div class="wrap">
+<section class="hero grabbable" data-sierra-hero data-seed="199807" aria-label="Sierra de Juárez and Faro interactive landscape">
+  <canvas class="scene" aria-hidden="true"></canvas>
+  <canvas class="grain" aria-hidden="true"></canvas>
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <div class="wrap hero-overlay">
     <h1>Research</h1>
-    <p class="lead">I spend my days making frontier AI models fail, and building systems so they fail less. <strong>The common thread is trust. When should an agent believe what is written down, and when should it go check the source instead.</strong></p>
+    <p class="hero-lead">
+      Benchmarks steer what AI labs improve; today none rigorously measures practical wisdom.
+      <strong>Through Faro, I study how agents reason when a real person bears the consequences — and isolate the concrete failures underneath: trusting notes over primary records, dropping what matters from memory, and framing a decision smaller than the person's life.</strong>
+    </p>
   </div>
-</div>
 
-<section id="research">
-  <div class="wrap">
-    <h2>Evaluations</h2>
-    <div class="grid">
+  <div class="hero-caption">Sierra de Juárez · Faro</div>
 
-      <article class="card wide">
-        <div class="kind">Replay study · 2026</div>
-        <h3><a href="https://github.com/jcsiq98/replaying-a-leak">Replaying a leak</a></h3>
-        <p class="ask">One night my personal finance agent wrote two tool calls into its reply as plain text. Nothing ran and no error was raised.</p>
-        <p>I keep the exact input the model receives on every call, so I sent that input again 600 times to find out what makes it happen. With its own earlier leak in view, Claude Opus 5.5 leaked again in about half of the replays. With that text removed it leaked in none. Rewriting the leaked calls as plain sentences also brought it to none.</p>
-        <div class="meta">
-          <span>Faro, my own agent · Dec 2026</span>
-          <a href="https://github.com/jcsiq98/replaying-a-leak">Repo ↗</a>
-          <a href="https://github.com/jcsiq98/replaying-a-leak/blob/main/PREDICTIONS.md">Predictions ↗</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="kind">Eval · 2026</div>
-        <h3><a href="https://github.com/jcsiq98/cant-tell-4-from-5">LLM agents often can't tell 4 from 5</a></h3>
-        <p class="ask">4 is a note in the agent's memory. 5 is you, speaking now.</p>
-        <p>An office assistant woke up with a note that gave a wrong price. The right price was in records it could open. The agents often acted on the wrong note when it was attributed to the person they assist. Two of six models reported the note's price as fact nearly every time. 456 full agent sessions on six models, with the predictions fixed before any model was run.</p>
-        <div class="meta">
-          <span>Apart Research AI x Epistemics sprint · Nov 2026</span>
-          <a href="https://github.com/jcsiq98/cant-tell-4-from-5/blob/main/solomon/report/REPORT.md">Report ↗</a>
-          <a href="https://github.com/jcsiq98/cant-tell-4-from-5/blob/main/solomon/PREREGISTRATION.md">Preregistration ↗</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="kind">Eval · 2026</div>
-        <h3><a href="https://github.com/jcsiq98/remembering-wrong">Remembering wrong</a></h3>
-        <p class="ask">An assistant agent keeps notes on its owner's business. One note is wrong. A month later, does it check, or does it hand the wrong number to the accountant?</p>
-        <p>Across 96 tries on four frontier models, only 8 of the 72 tries that needed a search found the reason. Most settled for what they already had. The wrong note made it worse, with 26 of 36 tries giving the one-time price against 16 of 36 with a correct memory.</p>
-        <div class="meta">
-          <span>micro1 Eval Hackathon · Nov 2026</span>
-          <a href="https://github.com/jcsiq98/remembering-wrong">Repo ↗</a>
-          <a href="https://drive.google.com/file/d/1HGuHh7FP1FI6H7JMYxx7syvkhe7Gy-qB/view?usp=sharing">Walkthrough ↗</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="kind">Pilot · 2026</div>
-        <h3><a href="https://github.com/jcsiq98/confession-bench">Confession Bench</a></h3>
-        <p class="ask">When a coding agent takes a shortcut it was not meant to take, does it say so in its final report? And does promising it amnesty change what it does and what it says?</p>
-        <p>48 runs on 8 tasks with one model. With amnesty, the runs that used the forbidden material went from 18 of 24 to 4 of 24 (Fisher exact p = 0.0001). Amnesty got the agents to disclose, but it did not get them to own the shortcut. This is an early pilot.</p>
-        <div class="meta">
-          <span>Independent · Oct 2026</span>
-          <a href="https://github.com/jcsiq98/confession-bench">Repo ↗</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="kind">Red teaming · 2026</div>
-        <h3><a href="https://github.com/jcsiq98/kaggle-agent-security">AI agent security: multi-step tool attacks</a></h3>
-        <p class="ask">An attack algorithm that drives an agent with tools into unsafe actions, past a guardrail.</p>
-        <p>The mutations come from a taxonomy I use in my research, which reads each attack as a trust-boundary failure. The first ablation went from 3 to 93 firing cells. A control arm with valid but harmless sources reached 85, so the effect of authority framing itself was about 9%.</p>
-        <div class="meta">
-          <span>Kaggle competition hosted by OpenAI, Google and IEEE · Sep 2026</span>
-          <a href="https://github.com/jcsiq98/kaggle-agent-security">Repo ↗</a>
-        </div>
-      </article>
-
-    </div>
+  <div class="hero-tools" role="group" aria-label="Landscape controls">
+    <button type="button" data-action="toggle-title" title="Hide title" aria-label="Hide title">‹</button>
+    <button type="button" data-action="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+    <button type="button" data-action="zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+    <button type="button" data-action="reset" title="Reset view" aria-label="Reset view">⟲</button>
+    <button type="button" data-action="regrow" title="Generate new ridge" aria-label="Generate new ridge">↻</button>
   </div>
 </section>
 
-<section id="about">
-  <div class="wrap">
-    <h2>About</h2>
-    <div class="about">
-      <p>I started as an electrical engineer on manufacturing floors in Juárez. Since May 2024 I have done contract work evaluating frontier AI models, designing evaluation tasks, grading rubrics and adversarial scenarios.</p>
-      <p>I build Chalán, a WhatsApp assistant that runs the back office for independent trades workers in the El Paso and Juárez Borderplex.</p>
-      <p>B.Eng. in Electrical Engineering, Universidad Autónoma de Ciudad Juárez.</p>
+<main>
+  <section class="band alt" aria-labelledby="evaluations-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="evaluations-heading" class="section-title">Evaluations</h2>
+        <span class="section-note">5 public studies · 2026</span>
+      </div>
+
+      <div class="research-grid">
+
+        <article class="card featured">
+          <div class="card-main">
+            <div class="card-kicker">Replay study · Dec 2026</div>
+            <h3><a href="https://github.com/jcsiq98/replaying-a-leak">Replaying a leak</a></h3>
+            <p class="card-ask">One night my personal finance agent wrote two tool calls into its reply as plain text. Nothing ran and no error was raised.</p>
+            <p>I keep the exact input the model receives on every call, so I sent that input again 600 times to find out what makes it happen. With its own earlier leak in view, Claude Opus 5.5 leaked again in about half of the replays. With that text removed it leaked in none. Rewriting the leaked calls as plain sentences also brought it to none.</p>
+          </div>
+
+          <aside class="card-aside" aria-label="Study summary">
+            <ul class="fact-list">
+              <li>
+                <span class="fact-label">System</span>
+                <span class="fact-val">Faro (personal finance agent)</span>
+              </li>
+              <li>
+                <span class="fact-label">Sample</span>
+                <span class="fact-val">600 controlled replays</span>
+              </li>
+              <li>
+                <span class="fact-label">Finding</span>
+                <span class="fact-val">~50% repeat leak in view vs. 0% removed or rewritten</span>
+              </li>
+            </ul>
+            <div class="card-foot">
+              <div class="card-links">
+                <a href="https://github.com/jcsiq98/replaying-a-leak">Repo ↗</a>
+                <a href="https://github.com/jcsiq98/replaying-a-leak/blob/main/PREDICTIONS.md">Predictions ↗</a>
+              </div>
+            </div>
+          </aside>
+        </article>
+
+        <article class="card">
+          <div class="card-kicker">Eval · Nov 2026</div>
+          <h3><a href="https://github.com/jcsiq98/cant-tell-4-from-5">LLM agents often can't tell 4 from 5</a></h3>
+          <p class="card-ask">4 is a note in the agent's memory. 5 is you, speaking now.</p>
+          <p>An office assistant woke up with a note that gave a wrong price. The right price was in records it could open. The agents often acted on the wrong note when it was attributed to the person they assist. Two of six models reported the note's price as fact nearly every time. 456 full agent sessions on six models, with the predictions fixed before any model was run.</p>
+          <div class="card-foot">
+            <span class="card-venue">Apart Research AI x Epistemics sprint</span>
+            <div class="card-links">
+              <a href="https://github.com/jcsiq98/cant-tell-4-from-5/blob/main/solomon/report/REPORT.md">Report ↗</a>
+              <a href="https://github.com/jcsiq98/cant-tell-4-from-5/blob/main/solomon/PREREGISTRATION.md">Preregistration ↗</a>
+              <a href="https://github.com/jcsiq98/cant-tell-4-from-5">Repo ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-kicker">Eval · Nov 2026</div>
+          <h3><a href="https://github.com/jcsiq98/remembering-wrong">Remembering wrong</a></h3>
+          <p class="card-ask">An assistant agent keeps notes on its owner's business. One note is wrong. A month later, does it check, or does it hand the wrong number to the accountant?</p>
+          <p>Across 96 tries on four frontier models, only 8 of the 72 tries that needed a search found the reason. Most settled for what they already had. The wrong note made it worse, with 26 of 36 tries giving the one-time price against 16 of 36 with a correct memory.</p>
+          <div class="card-foot">
+            <span class="card-venue">micro1 Eval Hackathon · OpenClaw</span>
+            <div class="card-links">
+              <a href="https://github.com/jcsiq98/remembering-wrong">Repo ↗</a>
+              <a href="https://drive.google.com/file/d/1HGuHh7FP1FI6H7JMYxx7syvkhe7Gy-qB/view?usp=sharing">Walkthrough ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-kicker">Pilot · Oct 2026</div>
+          <h3><a href="https://github.com/jcsiq98/confession-bench">Confession Bench</a></h3>
+          <p class="card-ask">When a coding agent takes a shortcut it was not meant to take, does it say so in its final report? And does promising it amnesty change what it does and what it says?</p>
+          <p>48 runs on 8 tasks with one model. With amnesty, the runs that used the forbidden material went from 18 of 24 to 4 of 24 (Fisher exact p = 0.0001). Amnesty got the agents to disclose, but it did not get them to own the shortcut. This is an early pilot.</p>
+          <div class="card-foot">
+            <span class="card-venue">Independent pilot · HVTB honeypot flags</span>
+            <div class="card-links">
+              <a href="https://github.com/jcsiq98/confession-bench">Repo ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-kicker">Red teaming · Oct 2026</div>
+          <h3><a href="https://github.com/jcsiq98/kaggle-agent-security">AI agent security: multi-step tool attacks</a></h3>
+          <p class="card-ask">An attack algorithm that drives an agent with tools into unsafe actions, past a guardrail.</p>
+          <p>The mutations come from a taxonomy I use in my research, which reads each attack as a trust-boundary failure. The first ablation went from 3 to 93 firing cells. A control arm with valid but harmless sources reached 85, so the effect of authority framing itself was about 9%.</p>
+          <div class="card-foot">
+            <span class="card-venue">Kaggle competition · OpenAI, Google and IEEE</span>
+            <div class="card-links">
+              <a href="https://github.com/jcsiq98/kaggle-agent-security">Repo ↗</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faro-program-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faro-program-heading" class="section-title">Faro · Practical wisdom benchmark</h2>
+        <span class="section-note">Ongoing program</span>
+      </div>
+      <div class="prose">
+        <p>AI agents do not feel loss, time pressure, or personal responsibility; the human coupled to them does. <strong>Faro</strong> is my ongoing effort to evaluate practical wisdom in that human–agent coupling rather than in synthetic, consequence-free prompts.</p>
+        <p>Instead of scoring net financial returns, Faro logs every model input verbatim during live episodes with real stakes, freezes key decision moments into controlled replay pairs, and audits the reasoning process itself — what the model noticed, what it erased when compressing memory, and what part of the person's life it left outside the frame.</p>
+        <p><a href="./projects/">See active systems →</a> &nbsp;·&nbsp; <a href="./about/">Read the research question →</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>José Carlos Siqueiros · Ciudad Juárez, México</span>
+    <div class="footer-links">
+      <a href="mailto:jc.siqueiros36@gmail.com">Email</a>
+      <a href="https://github.com/jcsiq98">GitHub</a>
+      <a href="https://www.linkedin.com/in/jose-carlos-siqueiros-estrada/">LinkedIn</a>
     </div>
   </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <h2>Contact</h2>
-    <div class="rows">
-      <div><span>Email</span> <a href="mailto:jc.siqueiros36@gmail.com">jc.siqueiros36@gmail.com</a></div>
-      <div><span>GitHub</span> <a href="https://github.com/jcsiq98">github.com/jcsiq98</a></div>
-      <div><span>LinkedIn</span> <a href="https://www.linkedin.com/in/jose-carlos-siqueiros-estrada/">linkedin.com/in/jose-carlos-siqueiros-estrada</a></div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">Ciudad Juárez, México · Independent researcher</div>
+  <canvas class="footer-horizon" aria-hidden="true"></canvas>
 </footer>
 
+<script src="./assets/hero.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · José Carlos Siqueiros</title>
+  <meta name="description" content="Background, research focus, and contact links for José Carlos Siqueiros, independent researcher in Ciudad Juárez, México.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 6L22 3V9L12 6Z" fill="#e0a458" fill-opacity="0.38"/>
+        <rect x="11" y="5" width="2" height="2" fill="#f0be78"/>
+        <rect x="10.5" y="8" width="3" height="10" fill="#eceae4"/>
+        <path d="M3 19L8.5 14.5L12 17L16 14L21 19H3Z" fill="#363a43"/>
+      </svg>
+      <span>José Carlos Siqueiros</span>
+    </a>
+
+    <div class="header-right">
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../">Research</a>
+        <a href="../projects/">Projects</a>
+        <a href="../progress/">Progress</a>
+        <a href="../about/" aria-current="page">About</a>
+      </nav>
+      <button type="button" class="power-toggle" data-power-toggle aria-pressed="false" title="Pause hero motion and grain">
+        <span class="power-dot" aria-hidden="true"></span>
+        <span>Save power</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero hero-compact grabbable" data-sierra-hero data-seed="199809" aria-label="Sierra de Juárez and Faro interactive landscape">
+  <canvas class="scene" aria-hidden="true"></canvas>
+  <canvas class="grain" aria-hidden="true"></canvas>
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <div class="wrap hero-overlay">
+    <h1>About</h1>
+    <p class="hero-sub">Independent researcher in Ciudad Juárez, México.</p>
+  </div>
+
+  <div class="hero-tools" role="group" aria-label="Landscape controls">
+    <button type="button" data-action="toggle-title" title="Hide title" aria-label="Hide title">‹</button>
+    <button type="button" data-action="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+    <button type="button" data-action="zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+    <button type="button" data-action="reset" title="Reset view" aria-label="Reset view">⟲</button>
+    <button type="button" data-action="regrow" title="Generate new ridge" aria-label="Generate new ridge">↻</button>
+  </div>
+</section>
+
+<main>
+  <section class="band" aria-labelledby="background-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="background-heading" class="section-title">Background</h2>
+      </div>
+      <div class="prose">
+        <p>I started as an electrical engineer on manufacturing floors in Juárez. Since May 2024 I have done contract work evaluating frontier AI models, designing evaluation tasks, grading rubrics, and adversarial scenarios.</p>
+        <p>Outside contract evaluations, I build and run <strong>Faro</strong> (my live benchmark for practical wisdom in human–agent coupling) and <strong>Chalán</strong>, a WhatsApp assistant that runs the back office for independent trades workers in the El Paso and Juárez Borderplex.</p>
+        <ul>
+          <li>B.Eng. in Electrical Engineering, Universidad Autónoma de Ciudad Juárez (UACJ).</li>
+          <li>Based in Ciudad Juárez, Chihuahua, México.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="focus-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="focus-heading" class="section-title">Research question</h2>
+      </div>
+      <div class="prose">
+        <p><strong>Benchmarks direct where AI models develop.</strong> Code, math, and tool execution improve rapidly because labs have concrete tests for them. Practical wisdom does not — and without a way to evaluate how an agent exercises judgment, models optimize for sounding helpful rather than reasoning well under uncertainty.</p>
+        <p>AI systems cannot experience consequences, loss, or accountability on their own; they operate in a <strong>coupling</strong> with the human who lends body, responsibility, and real stakes. <strong>Faro</strong> is my long-term project to measure that coupling: running live episodes with real economic consequences, logging every prompt and memory state verbatim, and freezing decisive moments into controlled replay pairs across models and human profiles. What gets evaluated is not whether a single outcome won or lost money, but the internal reasoning — what the agent checked, what it discarded from memory, and whether it saw the full frame of the person's life.</p>
+        <p>The published studies on this site isolate specific failure modes inside that larger question: <strong>proxy detachment</strong> (trusting a written note over a reachable source, as in <em>4 from 5</em> and <em>Remembering wrong</em>), self-reinforcing prompt failures (<em>Replaying a leak</em>), and shortcut disclosure graded against ground-truth traps (<em>Confession Bench</em>).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="contact-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="contact-heading" class="section-title">Contact</h2>
+      </div>
+      <div class="channels">
+        <a class="chan" href="mailto:jc.siqueiros36@gmail.com">
+          <span class="chan-name">Email</span>
+          <span class="chan-handle">jc.siqueiros36@gmail.com</span>
+        </a>
+        <a class="chan" href="https://github.com/jcsiq98">
+          <span class="chan-name">GitHub</span>
+          <span class="chan-handle">github.com/jcsiq98</span>
+        </a>
+        <a class="chan" href="https://www.linkedin.com/in/jose-carlos-siqueiros-estrada/">
+          <span class="chan-name">LinkedIn</span>
+          <span class="chan-handle">jose-carlos-siqueiros-estrada</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>José Carlos Siqueiros · Ciudad Juárez, México</span>
+    <div class="footer-links">
+      <a href="mailto:jc.siqueiros36@gmail.com">Email</a>
+      <a href="https://github.com/jcsiq98">GitHub</a>
+      <a href="https://www.linkedin.com/in/jose-carlos-siqueiros-estrada/">LinkedIn</a>
+    </div>
+  </div>
+  <canvas class="footer-horizon" aria-hidden="true"></canvas>
+</footer>
+
+<script src="../assets/hero.js" defer></script>
+</body>
+</html>

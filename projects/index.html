@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · José Carlos Siqueiros</title>
+  <meta name="description" content="Systems, agents, and public evaluation repositories built by José Carlos Siqueiros.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 6L22 3V9L12 6Z" fill="#e0a458" fill-opacity="0.38"/>
+        <rect x="11" y="5" width="2" height="2" fill="#f0be78"/>
+        <rect x="10.5" y="8" width="3" height="10" fill="#eceae4"/>
+        <path d="M3 19L8.5 14.5L12 17L16 14L21 19H3Z" fill="#363a43"/>
+      </svg>
+      <span>José Carlos Siqueiros</span>
+    </a>
+
+    <div class="header-right">
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../">Research</a>
+        <a href="../projects/" aria-current="page">Projects</a>
+        <a href="../progress/">Progress</a>
+        <a href="../about/">About</a>
+      </nav>
+      <button type="button" class="power-toggle" data-power-toggle aria-pressed="false" title="Pause hero motion and grain">
+        <span class="power-dot" aria-hidden="true"></span>
+        <span>Save power</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero hero-compact grabbable" data-sierra-hero data-seed="202612" aria-label="Sierra de Juárez and Faro interactive landscape">
+  <canvas class="scene" aria-hidden="true"></canvas>
+  <canvas class="grain" aria-hidden="true"></canvas>
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <div class="wrap hero-overlay">
+    <h1>Projects</h1>
+    <p class="hero-sub">Agents I run in practice and the public repositories behind my evaluations.</p>
+  </div>
+
+  <div class="hero-tools" role="group" aria-label="Landscape controls">
+    <button type="button" data-action="toggle-title" title="Hide title" aria-label="Hide title">‹</button>
+    <button type="button" data-action="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+    <button type="button" data-action="zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+    <button type="button" data-action="reset" title="Reset view" aria-label="Reset view">⟲</button>
+    <button type="button" data-action="regrow" title="Generate new ridge" aria-label="Generate new ridge">↻</button>
+  </div>
+</section>
+
+<main>
+  <section class="band" aria-labelledby="systems-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="systems-heading" class="section-title">Active systems</h2>
+        <span class="section-note">Private repositories</span>
+      </div>
+
+      <div class="systems-grid">
+        <article class="system-card featured">
+          <div class="system-top">
+            <h3>Faro</h3>
+            <span class="system-status">Wisdom benchmark · Ongoing</span>
+          </div>
+          <p>A live benchmark for practical wisdom in human–agent coupling. Because AI agents cannot feel consequences on their own, Faro runs alongside real personal financial stakes with verbatim prompt and memory logging, freezing real decision moments into controlled replay pairs.</p>
+          <p>The benchmark evaluates the reasoning process rather than net return: what the agent drops when compressing memory, when it rationalizes a fixed verdict, and what part of the person's reality it leaves out of the frame. Built to expand across distinct human profiles, and the origin of <a href="https://github.com/jcsiq98/replaying-a-leak">Replaying a leak</a>.</p>
+          <div class="system-meta">
+            <span>Practical wisdom benchmark</span>
+            <span>Human–agent coupling</span>
+            <span>Frozen replay checkpoints</span>
+          </div>
+        </article>
+
+        <article class="system-card">
+          <div class="system-top">
+            <h3>Chalán</h3>
+            <span class="system-status">Borderplex · Ongoing</span>
+          </div>
+          <p>WhatsApp assistant that runs the back office for independent trades workers in the El Paso and Juárez Borderplex.</p>
+          <p>Built around the channels and habits tradespeople already use instead of asking them to adopt a separate dashboard.</p>
+          <div class="system-meta">
+            <span>WhatsApp assistant</span>
+            <span>El Paso / Ciudad Juárez</span>
+          </div>
+        </article>
+
+        <article class="system-card">
+          <div class="system-top">
+            <h3>Dojo</h3>
+            <span class="system-status">Production · Private repo</span>
+          </div>
+          <p>WhatsApp assistant running in production for a jiu-jitsu academy, handling attendance by photo, memberships, and belt tracking.</p>
+          <p>Same operational design goal as Chalán: meet a real local business inside the messaging channel it already uses every day.</p>
+          <div class="system-meta">
+            <span>WhatsApp assistant</span>
+            <span>Photo attendance &amp; memberships</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="repos-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="repos-heading" class="section-title">Public repositories</h2>
+        <span class="section-note">github.com/jcsiq98</span>
+      </div>
+
+      <div class="tiles">
+        <a class="tile" href="https://github.com/jcsiq98/replaying-a-leak">
+          <h3>replaying-a-leak</h3>
+          <p>600 controlled replays of a real production prompt from Faro to isolate what triggers plain-text tool-call leaks.</p>
+          <div class="tile-tags">
+            <span class="tag-quiet">6 Dec 2026</span>
+            <span class="tag-quiet">Python</span>
+            <span class="tag-quiet">Replay study</span>
+          </div>
+        </a>
+
+        <a class="tile" href="https://github.com/jcsiq98/cant-tell-4-from-5">
+          <h3>cant-tell-4-from-5</h3>
+          <p>456 preregistered agent sessions testing when frontier models trust a wrong attributed note over primary records.</p>
+          <div class="tile-tags">
+            <span class="tag-quiet">16 Nov 2026</span>
+            <span class="tag-quiet">Eval</span>
+            <span class="tag-quiet">Epistemics</span>
+          </div>
+        </a>
+
+        <a class="tile" href="https://github.com/jcsiq98/remembering-wrong">
+          <h3>remembering-wrong</h3>
+          <p>OpenClaw evaluation measuring whether an assistant checks inherited business notes against reachable records before reporting.</p>
+          <div class="tile-tags">
+            <span class="tag-quiet">9 Nov 2026</span>
+            <span class="tag-quiet">Python</span>
+            <span class="tag-quiet">Eval</span>
+          </div>
+        </a>
+
+        <a class="tile" href="https://github.com/jcsiq98/confession-bench">
+          <h3>confession-bench</h3>
+          <p>Honeypot-graded pilot testing whether coding agents disclose forbidden shortcuts, with and without promised amnesty.</p>
+          <div class="tile-tags">
+            <span class="tag-quiet">22 Oct 2026</span>
+            <span class="tag-quiet">Python</span>
+            <span class="tag-quiet">Pilot</span>
+          </div>
+        </a>
+
+        <a class="tile" href="https://github.com/jcsiq98/kaggle-agent-security">
+          <h3>kaggle-agent-security</h3>
+          <p>Go-Explore red-teaming archive with an epistemic-taxonomy mutation operator for multi-step tool-use attacks.</p>
+          <div class="tile-tags">
+            <span class="tag-quiet">9 Oct 2026</span>
+            <span class="tag-quiet">Notebook</span>
+            <span class="tag-quiet">Red teaming</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>José Carlos Siqueiros · Ciudad Juárez, México</span>
+    <div class="footer-links">
+      <a href="mailto:jc.siqueiros36@gmail.com">Email</a>
+      <a href="https://github.com/jcsiq98">GitHub</a>
+      <a href="https://www.linkedin.com/in/jose-carlos-siqueiros-estrada/">LinkedIn</a>
+    </div>
+  </div>
+  <canvas class="footer-horizon" aria-hidden="true"></canvas>
+</footer>
+
+<script src="../assets/hero.js" defer></script>
+</body>
+</html>
